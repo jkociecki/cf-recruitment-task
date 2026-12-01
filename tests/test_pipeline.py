@@ -4,7 +4,14 @@ import pandas as pd
 import pytest
 
 import pipeline
-from pipeline import DataQualityError, clean, load_raw, parse_number, revenue_by_region, run
+from pipeline import (
+    DataQualityError,
+    clean,
+    load_raw,
+    parse_number,
+    revenue_by_region,
+    run,
+)
 
 HEADER = "Order ID,Region,Product,Quantity ,Unit Price,Discount,Order Date\n"
 
@@ -97,7 +104,7 @@ def test_product_with_two_prices_fails(tmp_path):
 
 
 def test_types_after_cleaning(tmp_path):
-    df, report = clean_csv(tmp_path, "SO-1,North,Mouse,1 200,\"29,50\",,2026-01-01\n")
+    df, report = clean_csv(tmp_path, 'SO-1,North,Mouse,1 200,"29,50",,2026-01-01\n')
     assert df["quantity"].dtype == "int64"
     assert df["unit_price"].dtype == "float64"
     assert df["discount"].tolist() == [0.0]
@@ -134,7 +141,13 @@ def test_run_on_real_file(tmp_path):
     run(output_path=output)
     written = pd.read_csv(output)
     assert written["region"].tolist() == ["Central", "East", "North", "South", "West"]
-    assert written["revenue"].tolist() == [515824.67, 442219.91, 665897.52, 504036.04, 442268.89]
+    assert written["revenue"].tolist() == [
+        515824.67,
+        442219.91,
+        665897.52,
+        504036.04,
+        442268.89,
+    ]
 
 
 def test_real_file_report():

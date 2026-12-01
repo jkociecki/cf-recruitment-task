@@ -17,7 +17,9 @@ def fruits() -> pd.DataFrame:
 
 
 def test_example_from_task(fruits):
-    result = add_virtual_column(fruits[["name", "quantity", "price"]], "quantity * price", "total")
+    result = add_virtual_column(
+        fruits[["name", "quantity", "price"]], "quantity * price", "total"
+    )
     assert result["total"].tolist() == [100, 3]
     assert list(result.columns) == ["name", "quantity", "price", "total"]
 
@@ -91,11 +93,16 @@ def test_constants_and_unary_minus(fruits, role, expected):
 
 
 def test_power_keeps_integer_type(fruits):
-    assert add_virtual_column(fruits, "quantity ** 2", "result")["result"].dtype == "int64"
+    assert (
+        add_virtual_column(fruits, "quantity ** 2", "result")["result"].dtype == "int64"
+    )
 
 
 def test_same_column_twice(fruits):
-    assert add_virtual_column(fruits, "price * price", "result")["result"].tolist() == [100, 1]
+    assert add_virtual_column(fruits, "price * price", "result")["result"].tolist() == [
+        100,
+        1,
+    ]
 
 
 def test_float_columns():
@@ -159,7 +166,9 @@ def test_invalid_role_returns_empty_dataframe(fruits, role):
     assert add_virtual_column(fruits, role, "result").empty
 
 
-@pytest.mark.parametrize("new_column", ["", "label3", "new column", "new-column", "żółw", None, 1])
+@pytest.mark.parametrize(
+    "new_column", ["", "label3", "new column", "new-column", "żółw", None, 1]
+)
 def test_invalid_new_column_returns_empty_dataframe(fruits, new_column):
     assert add_virtual_column(fruits, "quantity + price", new_column).empty
 

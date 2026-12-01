@@ -49,7 +49,11 @@ def _evaluate(node: ast.expr, df: pd.DataFrame):
         return _column(node.id, df)
 
     if isinstance(node, ast.Constant) and type(node.value) in (int, float):
-        return np.int64(node.value) if isinstance(node.value, int) else np.float64(node.value)
+        return (
+            np.int64(node.value)
+            if isinstance(node.value, int)
+            else np.float64(node.value)
+        )
 
     raise InvalidRole(ast.dump(node))
 

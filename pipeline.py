@@ -63,7 +63,9 @@ def parse_number(values: pd.Series) -> pd.Series:
     numbers = pd.to_numeric(text.replace("", None), errors="coerce")
     invalid = numbers.isna() & (text != "")
     if invalid.any():
-        raise DataQualityError(f"Not a number in {values.name!r}: {values[invalid].tolist()}")
+        raise DataQualityError(
+            f"Not a number in {values.name!r}: {values[invalid].tolist()}"
+        )
     return numbers
 
 
@@ -85,15 +87,17 @@ def fill_missing_prices(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
 
 
 def fill_missing_discounts(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
-    return df.assign(discount=df["discount"].fillna(0.0)), int(df["discount"].isna().sum())
+    return df.assign(discount=df["discount"].fillna(0.0)), int(
+        df["discount"].isna().sum()
+    )
 
 
 def set_types(df: pd.DataFrame) -> pd.DataFrame:
     if (df["quantity"] % 1 != 0).any():
         raise DataQualityError("Quantity must be a whole number")
-    return df.astype({"quantity": "int64", "unit_price": "float64", "discount": "float64"}).assign(
-        order_date=pd.to_datetime(df["order_date"], format="%Y-%m-%d")
-    )
+    return df.astype(
+        {"quantity": "int64", "unit_price": "float64", "discount": "float64"}
+    ).assign(order_date=pd.to_datetime(df["order_date"], format="%Y-%m-%d"))
 
 
 def clean(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
