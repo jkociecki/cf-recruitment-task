@@ -1,0 +1,22 @@
+[project]
+name = "cloudfide-task"
+version = "0.1.0"
+description = "Virtual columns for pandas DataFrames and a cleaning pipeline for sales.csv"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+ty = [
+    "ty>=1.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["test_virtual_column.py", "tests"]
+pythonpath = ["."]
