@@ -10,9 +10,8 @@ uv run pytest                 # run all tests
 
 ## Assumptions
 
-- `role` may use more than two columns, `**`, parentheses and numbers, e.g. `(a + b) * c ** 2`. It is parsed with `ast`, so it cannot run code.
-- An empty DataFrame is returned when `new_column` already exists or any column used in `role` is not numeric.
-- The task example names the new column `price_total` instead of `total`. I treat that as a typo.
+- `role` may use more than two columns, `**`, parentheses and numbers
+- An empty DataFrame is returned when `new_column` already exists or any column used in `role` is not numeric
 
 ## Problems found in `sales.csv`
 
